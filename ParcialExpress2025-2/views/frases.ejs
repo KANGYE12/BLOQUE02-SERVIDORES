@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frases celebres</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body>
+<h1>Frases célebres de la pelicula: <%=pelicula.titulo%></h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>FRASE</th>
+            <th>PERSONAJE</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    <%pelicula.Frase_Celebres.forEach(function (frase){%>
+        <tr>
+            <td><%=frase.frase_id%></td>
+            <td><%=frase.frase%></td>
+            <td><%=frase.personaje_Personaje.nombre%></td>
+        </tr>
+    <%})%>
+    </tbody>
+</table>
+
+<a href='/crear_frases/<%=pelicula.pelicula_id%>'>Nueva frase...</a>
+</body>
+</html>

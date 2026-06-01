@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Peliculas</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <h1>hace mucho tiempo en una galaxia muy, muy lejana....</h1>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th><a href="/ordenar?columna=titulo">TITULO</a></th>
+          <th><a href="/ordenar?columna=anyo">AÑO</a></th>
+          <th>TEXTO APERTURA</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+      <%peliculas.forEach(function (pelicula){%>
+        <tr>
+          <td><%=pelicula.titulo%></td>
+          <td><%=pelicula.anyo%></td>
+          <td><%=pelicula.texto_apertura%></td>
+          <td><a href="/frases/<%=pelicula.pelicula_id%>">Frases</a></td>
+        </tr>
+
+      <%})%>
+      </tbody>
+    </table>
+  </body>
+</html>

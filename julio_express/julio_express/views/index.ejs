@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dinosaurios</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <h1>Dinosaurios</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Tamaño</th>
+                <th>Peso</th>
+                <th>Dieta</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+        <% dinosaurios.forEach(function (dinosaurio){
+        if(idEditar && idEditar == dinosaurio.id){ %>
+            <form method="post" action="/guardar">
+                <input type="hidden" name="id" value="<%= dinosaurio.id %>">
+                <tr>
+                    <td>
+                        <input type="text" name="nombre" value="<%= dinosaurio.nombre %>" required>
+                    </td>
+
+                    <td><%= dinosaurio.tamaño_metros %> m</td>
+                    <td><%= dinosaurio.peso_toneladas %> t</td>
+                    <td>
+                        <% dietas.forEach(function (dieta){
+                            // 🔄 CORREGIDO: Comparamos contra el ID de la dieta cargada en el dinosaurio
+                            var checkedStr = "";
+                            if(dinosaurio.dietum && dieta.id == dinosaurio.dietum.id) {
+                                checkedStr = "checked"; // 🔄 Usamos checked para los radio buttons
+                            }
+                        %>
+                        <label>
+                            <input type="radio" name="dieta_id" value="<%= dieta.id %>" <%= checkedStr %>>
+                            <%= dieta.tipo %>
+                        </label>
+                        <% }) %>
+                    </td>
+                    <td>
+                        <button type="submit">Guardar</button>
+                        <a href="/">Cancelar</a>
+                    </td>
+                </tr>
+            </form>
+
+        <% } else { %>
+            <tr>
+                <td><%= dinosaurio.nombre %></td>
+                <td><%= dinosaurio.tamaño_metros %></td>
+                <td><%= dinosaurio.peso_toneladas %></td>
+                <td><%= dinosaurio.dietum ? dinosaurio.dietum.tipo : 'No asignada' %></td>
+                <td><a href="/?editar=<%= dinosaurio.id %>">Editar</a></td>
+            </tr>
+        <% }}) %>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frases celebres</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body>
+<h1>Nueva Frase para la pelicula <%=pelicula.titulo%></h1>
+
+<form method="post" action="/crear">
+    <input type="hidden" name="id" value="<%=pelicula.pelicula_id%>">
+
+    <div class="formulario">
+        <label>Frase: </label>
+        <br>
+        <textarea cols="100" rows="2" name="frase_celebre"></textarea>
+    </div>
+
+    <div class="formulario">
+        <label>Personajes: </label>
+        <select name="personajes_select">
+        <%personajes.forEach(function (personaje){%>
+            <option value="<%=personaje.personaje_id%>"><%=personaje.nombre%></option>
+        <%})%>
+        </select>
+    </div>
+
+    <input type="submit" value="Guardar">
+
+</form>
+
+</body>
+</html>

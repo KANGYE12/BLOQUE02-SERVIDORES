@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gestión de Vehículos y Servicios</title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <style>
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+    .seccion { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<h1>Formulario de Selección</h1>
+
+<form action="/enviar" method="post">
+
+  <div class="seccion">
+    <h3>Marcas de Vehículos:</h3>
+    <% marcas.forEach(function (marca) {
+      var checked = "";
+      if (typeof marcaSeleccionada !== 'undefined' && marcaSeleccionada == marca.id_marca) {
+        checked = "checked";
+      }
+    %>
+    <label>
+      <input type="radio" name="marca" value="<%= marca.id_marca %>" <%= checked %>>
+      <%= marca.nombre %>
+    </label><br>
+    <% }) %>
+  </div>
+
+  <% if (typeof vehiculos !== 'undefined' && vehiculos.length > 0) { %>
+    <div class="seccion">
+      <h3>Vehículos de la marca seleccionada:</h3>
+      <% vehiculos.forEach(function (vehiculo) {
+        var checkedVehiculo = "";
+        // Si el vehículo está en la lista de chequeados, lo dejamos marcado
+        if (typeof vehiculosChequeados !== 'undefined' && vehiculosChequeados.includes(vehiculo.id_vehiculo.toString())) {
+          checkedVehiculo = "checked";
+        }
+      %>
+      <label>
+        <input type="checkbox" name="vehiculo" value="<%= vehiculo.id_vehiculo %>" <%= checkedVehiculo %>>
+        <%= vehiculo.modelo %> (Año: <%= vehiculo.anio %>)
+      </label><br>
+      <% }) %>
+    </div>
+  <% } else if (typeof marcaSeleccionada !== 'undefined') { %>
+    <p>No existen vehículos para la marca seleccionada.</p>
+  <% } %>
+
+  <button type="submit">Enviar</button>
+</form>
+
+<% if ( typeof servicios != 'undefined' && servicios.length > 0) { %>
+  <h2>Servicios de los Vehículos Seleccionados</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>ID Servicio</th>
+      <th>Fecha</th>
+      <th>ID Vehículo</th>
+      <th>Descripción</th>
+      <th>Marca</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% servicios.forEach(function (servicio) { %>
+      <tr>
+        <td><%= servicio.id_servicio %></td>
+        <td><%= servicio.fecha %></td>
+        <td>
+          <a href="/editar/<%= servicio.id_vehiculo %>"><%= servicio.id_vehiculo %></a>
+        </td>
+        <td><%= servicio.descripcion %></td>
+        <td>
+          <a href="/ver/<%= servicio.id_vehiculo %>">Ver</a>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+<% } else if (typeof vehiculosChequeados !== 'undefined') { %>
+  <p style="margin-top: 20px;">No hay servicios registrados para los vehículos seleccionados.</p>
+<% } %>
+
+</body>
+</html>

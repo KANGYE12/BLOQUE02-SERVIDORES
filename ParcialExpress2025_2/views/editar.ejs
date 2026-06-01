@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Planetas</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+</head>
+<body>
+<h2>Edición de especie</h2>
+
+<form method="POST" action="/guardar">
+
+    <input type="hidden" name="especie_id" value="<%=especie.especie_id%>"/>
+
+    <br>
+    <div class="form-group">
+        <label>Nombre: <%=especie.especie%></label>
+    </div>
+
+    <div class="form-group">
+        <label>Peso medio: </label>
+        <input type="number" name="especie_peso" value="<%=especie.peso_medio%>"/>
+    </div>
+
+    <div class="form-group">
+        <label>Esperanza de vida:</label>
+        <input type="number" name="esperanza_vida" value="<%=especie.esperanza_vida%>"/>
+    </div>
+
+    <div class="form-group">
+        <label>Familia:</label>
+        <select name="familia_especie">
+        <%familias.forEach((familia) =>{
+            var selected = "";
+            if(especie.clasificacion_Familia_Especie.familia_id == familia.familia_id)
+                selected = "selected";
+        %>
+            <option value="<%=familia.familia_id%>" <%=selected%>><%=familia.familia%></option>
+        <%})%>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+
+<h2>Personajes de la especie:</h2>
+
+<ul class="list-group">
+    <%especie.Personajes.forEach(function(personaje){%>
+        <li class="list-group-item d-flex justify-content-between align-items-center"><%=personaje.nombre%></li>
+
+    <%})%>
+</ul>
+
+
+
+</body>
+</html>
